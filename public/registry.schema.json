@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nextnstream-registry.web.app/registry.schema.json",
+  "title": "NextNStream micro-frontend registry",
+  "description": "The micro-frontends the NextNStream shell loads at runtime: where each one lives and how it appears in the menu.",
+  "type": "object",
+  "required": [
+    "microFrontends"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "microFrontends": {
+      "description": "In menu order.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "path",
+          "label",
+          "icon",
+          "title",
+          "remoteEntry",
+          "exposedModule",
+          "exportName"
+        ],
+        "properties": {
+          "name": {
+            "description": "Native Federation name: `name` in the remote's federation.config.mjs.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "path": {
+            "description": "URL path inside the shell, e.g. score-manager → https://nextnstream.web.app/score-manager",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "label": {
+            "description": "Text of the menu entry.",
+            "type": "string",
+            "minLength": 1
+          },
+          "icon": {
+            "description": "Icon (emoji) of the menu entry.",
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "description": "Browser tab title of the page.",
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "description": "Meta description of the page (Google, link previews).",
+            "type": "string"
+          },
+          "remoteEntry": {
+            "description": "Absolute https URL of the remote's remoteEntry.json.",
+            "type": "string",
+            "pattern": "^https://.+/remoteEntry\\.json$"
+          },
+          "exposedModule": {
+            "description": "Key in `exposes` of the remote's federation.config.mjs.",
+            "type": "string",
+            "pattern": "^\\./"
+          },
+          "exportName": {
+            "description": "Name of the exported Routes array in the exposed module.",
+            "type": "string",
+            "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*$"
+          }
+        }
+      }
+    }
+  }
+}

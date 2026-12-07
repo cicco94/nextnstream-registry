@@ -1,0 +1,38 @@
+{
+  "$schema": "./registry.schema.json",
+  "microFrontends": [
+    {
+      "name": "score-manager",
+      "path": "score-manager",
+      "label": "Score Manager",
+      "icon": "🏆",
+      "title": "Score Manager · NextNStream",
+      "description": "Score Manager: real-time game leaderboards. An Angular micro-frontend calling a Java 27 / Spring Boot 4.2 REST API on Google Cloud Run.",
+      "remoteEntry": "https://nextnstream-mfe-score-manager.web.app/remoteEntry.json",
+      "exposedModule": "./routes",
+      "exportName": "SCORE_MANAGER_ROUTES"
+    },
+    {
+      "name": "observability",
+      "path": "observability",
+      "label": "Observability",
+      "icon": "📈",
+      "title": "Observability · NextNStream",
+      "description": "Observability of NextNStream: live Grafana dashboards with the application metrics (traffic, latency, errors, database) of every product.",
+      "remoteEntry": "https://nextnstream-mfe-observability.web.app/remoteEntry.json",
+      "exposedModule": "./routes",
+      "exportName": "OBSERVABILITY_ROUTES"
+    },
+    {
+      "name": "contacts",
+      "path": "contacts",
+      "label": "Contacts",
+      "icon": "✉️",
+      "title": "Contacts · NextNStream",
+      "description": "Contact the author of NextNStream: email, mobile, LinkedIn and GitHub.",
+      "remoteEntry": "https://nextnstream-mfe-contacts.web.app/remoteEntry.json",
+      "exposedModule": "./routes",
+      "exportName": "CONTACTS_ROUTES"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "nextnstream-registry",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Registry of the NextNStream micro-frontends: the shell reads it at runtime to build menu and routes.",
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "check-urls": "node scripts/validate.mjs --check-urls",
+    "test": "node --test scripts/validate.test.mjs",
+    "deploy": "node scripts/validate.mjs --check-urls && firebase deploy --only hosting"
+  },
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  }
+}
