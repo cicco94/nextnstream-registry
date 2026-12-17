@@ -24,6 +24,17 @@
       "exportName": "OBSERVABILITY_ROUTES"
     },
     {
+      "name": "cv",
+      "path": "cv",
+      "label": "CV",
+      "icon": "📄",
+      "title": "CV · Andrea Ciccotta · NextNStream",
+      "description": "CV of Andrea Ciccotta: Software Engineer / Full Stack Developer — Java, Spring Boot, Kafka, Angular, React and Google Cloud.",
+      "remoteEntry": "https://nextnstream-mfe-cv.web.app/remoteEntry.json",
+      "exposedModule": "./routes",
+      "exportName": "CV_ROUTES"
+    },
+    {
       "name": "contacts",
       "path": "contacts",
       "label": "Contacts",
