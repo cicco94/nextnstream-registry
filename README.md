@@ -44,8 +44,7 @@ Each entry of `public/registry.json`:
 | `name` | Native Federation name (`name` in the remote's `federation.config.mjs`) | `contacts` |
 | `path` | URL path inside the shell | `contacts` → `/contacts` |
 | `label`, `icon` | menu entry | `Contacts`, `✉️` |
-| `title` | browser tab title | `Contacts · NextNStream` |
-| `description` | meta description for Google and link previews (optional) | |
+| `title` | browser tab title, until the page is listed in the shell's `src/app/seo-pages.json` (all the SEO is there) | `Contacts · NextNStream` |
 | `remoteEntry` | https URL of the remote's `remoteEntry.json` | |
 | `exposedModule` | key in `exposes` of the remote | `./routes` |
 | `exportName` | exported `Routes` array in that module | `CONTACTS_ROUTES` |

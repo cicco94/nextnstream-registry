@@ -12,7 +12,7 @@ export const RESERVED_PATHS = ['privacy'];
 const KEBAB = /^[a-z][a-z0-9-]*$/;
 const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
 const REQUIRED = ['name', 'path', 'label', 'icon', 'title', 'remoteEntry', 'exposedModule', 'exportName'];
-const ALLOWED = new Set([...REQUIRED, 'description']);
+const ALLOWED = new Set(REQUIRED);
 
 /** Returns the list of problems found (empty = valid). */
 export function validateRegistry(registry) {
@@ -34,7 +34,6 @@ export function validateRegistry(registry) {
     for (const key of Object.keys(mfe)) {
       if (!ALLOWED.has(key)) errors.push(`${at}: unknown property "${key}"`);
     }
-    if (mfe.description !== undefined && typeof mfe.description !== 'string') errors.push(`${at}: "description" must be a string`);
     if (typeof mfe.name === 'string' && !KEBAB.test(mfe.name)) errors.push(`${at}: "name" must be kebab-case`);
     if (typeof mfe.path === 'string' && !KEBAB.test(mfe.path)) errors.push(`${at}: "path" must be kebab-case, without slashes`);
     if (RESERVED_PATHS.includes(mfe.path)) errors.push(`${at}: "path" "${mfe.path}" is used by the shell`);

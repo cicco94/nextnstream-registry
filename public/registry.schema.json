@@ -50,13 +50,9 @@
             "minLength": 1
           },
           "title": {
-            "description": "Browser tab title of the page.",
+            "description": "Browser tab title, used until the page is listed in the shell's seo-pages.json.",
             "type": "string",
             "minLength": 1
-          },
-          "description": {
-            "description": "Meta description of the page (Google, link previews).",
-            "type": "string"
           },
           "remoteEntry": {
             "description": "Absolute https URL of the remote's remoteEntry.json.",
